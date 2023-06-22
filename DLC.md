@@ -1,5 +1,5 @@
 # Analyseren
-Omdat het project een verbetering is van de vorige sprint heb ik niet veel geanalyseerd. 
+
 # Ontwerpen
 
 ## Basis design
