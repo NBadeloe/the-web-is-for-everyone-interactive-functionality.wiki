@@ -40,7 +40,8 @@ op basis van deze info kon ik verder met het  indelen van de logica en welke tec
 
 ## form
 Voor de userstory moet ik een form maken waarmee de gebruiker een plantje kan plaatsen in de api. heb als eerst een control flow gemaakt om de structuur voor mijzelf helder te maken:
-![](https://github.com/NBadeloe/the-web-is-for-everyone-interactive-functionality/assets/48018083/71609910-68fe-44a0-b061-b24f9129e805)
+![WhatsApp Image 2023-06-26 at 11 56 45 AM](https://github.com/NBadeloe/the-web-is-for-everyone-interactive-functionality/assets/48018083/321ff563-c54d-4e2d-9901-d7903151b200)
+
 
 de structuur is nu helder en op basis van de data die in de api staat heb ik de volgende input velden er uit kunnen halen:
 -plant naam
