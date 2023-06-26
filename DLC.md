@@ -4,8 +4,33 @@
 
 ## Data rendering
 Ik ben eerst begonnen door te kijken naar de api voor de buurtcamous oost"
-
-![image](https://github.com/NBadeloe/server-side-rendering-server-side-website/assets/48018083/11b2daba-dc99-4188-bfed-bbb4b3c8a66d)
+```json
+{
+  "stekjes": [
+    {
+      "aanmelddatum": "2023-02-07",
+      "createdAt": "2023-03-28T13:56:59.763211+00:00",
+      "giftig": "Licht giftig en irriterend voor huisdieren.",
+      "id": "clfsbnshz7irm0aw67ey5uf0b",
+      "landvanherkomst": "Indonesië",
+      "naam": "Aglaonema 'Pink Princess'",
+      "publishedAt": "2023-03-28T13:57:00.140837+00:00",
+      "slug": "aglaonema-pink-princess",
+      "updatedAt": "2023-03-28T13:56:59.763211+00:00",
+      "verpotten": "Een keer in de 2-3 jaar, in de lente.",
+      "voeding": "Van maart tot oktober één keer per maand.",
+      "fotos": [
+        {
+          "height": 385,
+          "width": 289,
+          "original": "https://media.graphassets.com/RUd1CEa5R4iYNwVSajOX",
+          "small": "https://media.graphassets.com/resize=fit:clip,width:500/RUd1CEa5R4iYNwVSajOX",
+          "originalAsWebP": "https://media.graphassets.com/output=format:webp/RUd1CEa5R4iYNwVSajOX",
+          "smallAsWebP": "https://media.graphassets.com/resize=fit:clip,width:500/output=format:webp/RUd1CEa5R4iYNwVSajOX"
+        }
+      ]
+    },
+```
 
 op basis van deze info kon ik verder met het  indelen van de logica en welke technieken ik hiervoor nodig heb:
 
@@ -56,21 +81,180 @@ Er zijn 3 verschillende routes
 * nieuw stekje(post)
 
 ## Homepage get
-![image](https://github.com/NBadeloe/the-web-is-for-everyone-interactive-functionality/assets/48018083/69d66d9f-c7e5-4f99-b0b1-3f9253d89f7a)
+```javascript
+//route voor homepage
+server.get("/", function (request, response) {
+  // const url = 'https://api.buurtcampus-oost.fdnd.nl/api/v1/'
+  // const query = 'stekjes'
+
+  fetch(url + query)
+    .then((response) => response.json())
+    .then((data) => {
+      response.render("index", {
+        stekjes: data.stekjes,
+      });
+    })
+    .catch((err) => console.error(err));
+});
+```
  voor de homepage rout(index.ejs) moet ik eerst de express server aanroepen om een route te maken die naar index.ejs gaat. daarnaast moet ik in de server.get ook de gegevens van de api ophalen met een fetch en dit meestruren naar de homepage zodat ik met behulp van ejs de data kan renderen voor het plantenoverzicht. Het tonen van de data doe ik door een de data in een foreach loop te runnen.
 
 ## nieuw stekje get
-![image](https://github.com/NBadeloe/the-web-is-for-everyone-interactive-functionality/assets/48018083/691d017d-bd65-4fad-872f-8dba0c9893b4)
+```javascript
+server.get("/nieuw-stekje", (request, response) => {
+  response.render("form.ejs");
+});
+```
 Om er voor te zorgen dat je naar de form kan gaan moet een server.get functie maken die de form koppelt aan de /nieuw-stekje. hier in geef ik aan om de form.ejs bestand te gebruiken als file voor de route.
 
 ## nieuw stekje post
-![image](https://github.com/NBadeloe/the-web-is-for-everyone-interactive-functionality/assets/48018083/906dc4fb-2362-475f-9e7f-07bcbfad21a0)
-Het posten van de data naar de api zijn er . stappen:
+```javascript
+server.post("/nieuw-stekje", (request, response) => {
+  // Roep de API aan met de post methode
+  const postUrl = url + "stekjes";
+
+
+  postJson(postUrl, request.body).then((data) => {
+    console.log(data);
+
+    if (data.success) {
+      response.redirect("/"); 
+    } else {
+      console.log("oops");
+    }
+  });
+});
+```
+
+Het posten van de data naar de api zijn er 3 stappen:
 -het ophalen van de form data
 - connectie maken met de api
 -versturen naar de api
 
 Om te beginnen heb ik in de form tag als action de index.js bestand aangeroepen. als de gebruiker klikt op versturen word de submit knop getriggerd waardoor de data in een request gestopt word. om die data op te halen heb in binnen in de server.post een request.body aangeropen en dit in een variable gezet zodat dit als een pakketje meestuurd kan worden naar de postJson functie. In de post json functie word de data mee gegeven in een soort van template samen met de type(in mijn geval een post action.). Als de connectie klopt dan word de data verstuurd en komt het in de api te staan, zo niet dan krijg je een error message in de console.
+
+## progressive enhancement]
+
+Omdat ik de userstory "[Als buurtbewoner wil ik een stekje kunnen toevoegen met behulp van een formulier #9](https://github.com/fdnd-agency/buurtcampus-oost/issues/9)" heb gekozen moest ik een op de form progressive enhancement toepassen.Ik dat op de volgende manier toegepast.
+1. html
+```html
+<form method="post" action="/nieuw-stekje" class="form-code">
+
+<label>Plant naam:<br/></label>
+ <input name="naam" id="naam" required autocomplete="send naam" type="text">
+  
+ <label>Gifig:<br/></label>
+ <input name="giftig" id="giftig"  required autocomplete="send giftig" type="text">
+   
+ <label>Land van herkomst:<br/></label>
+ <input name="landvanherkomst" id="landvanherkomst" autocomplete="send landvanherkomst" type="text">
+   
+ <label>Verpotten:<br/></label>
+ <input name="verpotten" id="verpotten" autocomplete="send verpotten" type="text">
+   
+ <label>Voeding:<br/></label>
+ <input name="voeding" id="voeding" autocomplete="send voeding" type="text">
+   
+   
+  <p class="form-box"><button class="form-button"type="submit">Plaats stekje
+  </button></p>
+</form>
+```
+2. css
+```css
+ .form-code {
+    background-color: #D6D6E1;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    width: 40%;
+    height: 30em;
+    margin: auto;
+    margin-top: 10em;
+    padding: 5em;
+    border-radius: 5px;
+  }
+
+  label{
+    text-align: left;
+    margin-left: 7em ;
+  }
+   input,
+   textarea {
+    width: 60%;
+    flex-direction: row;
+    text-align: center;
+    align-self: center;
+    padding: 10px 10px;
+    margin: 1em 0;
+    box-sizing: border-box;
+    border: 1px solid  #333467;
+    border-radius: 5px;
+    resize: none;
+  }
+ 
+ 
+  .form-code input:focus-visible {
+      outline: 2px solid #333467;
+      border-radius: 3px;
+  }
+ 
+  .form-code textarea:focus-visible {
+    outline: 2px solid #333467;
+    border-radius: 3px;
+  }
+ 
+   .form-button {
+      background-color: #333467;
+      border: none;
+      color: white;
+      padding: 16px 32px;
+      text-decoration: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+ 
+    .form-box {
+      align-self: center;
+      text-align: center;
+      font-family: arial;
+      color: #515183;
+    }
+```
+3. javascript en fetchen
+```javascript
+// Handel het versturen van het formulier af
+server.post("/nieuw-stekje", (request, response) => {
+  // Roep de API aan met de post methode
+  const postUrl = url + "stekjes";
+
+
+  postJson(postUrl, request.body).then((data) => {
+    console.log(data);
+
+    if (data.success) {
+      response.redirect("/"); 
+    } else {
+      console.log("oops");
+    }
+  });
+
+
+
+});
+
+async function postJson(postUrl, body) {
+      return await fetch(postUrl, {
+        method: 'post',
+        body: JSON.stringify(body),
+        headers: { 'Content-Type': 'application/json' },
+      })
+        .then((response) => response.json())
+        .catch((error) => error)
+    }
+```
+bron:[progressive enhancement form](https://www.bram.us/2022/04/22/progressive-enhancement-and-html-forms-use-formdata/)
+
 
 ##  Code
 -[index.js](https://github.com/NBadeloe/the-web-is-for-everyone-interactive-functionality/blob/main/index.js)
