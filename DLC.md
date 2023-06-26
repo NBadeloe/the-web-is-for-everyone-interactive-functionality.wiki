@@ -44,11 +44,17 @@ Voor de userstory moet ik een form maken waarmee de gebruiker een plantje kan pl
 
 
 de structuur is nu helder en op basis van de data die in de api staat heb ik de volgende input velden er uit kunnen halen:
+
 -plant naam
+
 -land van herkomst
+
 -giftig
+
 -verpotten
+
 -verzorging
+
 # Ontwerpen
 
 ## Basis design
@@ -128,8 +134,9 @@ server.post("/nieuw-stekje", (request, response) => {
 ```
 
 Het posten van de data naar de api zijn er 3 stappen:
+
 -het ophalen van de form data
-- connectie maken met de api
+-connectie maken met de api
 -versturen naar de api
 
 Om te beginnen heb ik in de form tag als action de index.js bestand aangeroepen. als de gebruiker klikt op versturen word de submit knop getriggerd waardoor de data in een request gestopt word. om die data op te halen heb in binnen in de server.post een request.body aangeropen en dit in een variable gezet zodat dit als een pakketje meestuurd kan worden naar de postJson functie. In de post json functie word de data mee gegeven in een soort van template samen met de type(in mijn geval een post action.). Als de connectie klopt dan word de data verstuurd en komt het in de api te staan, zo niet dan krijg je een error message in de console.
