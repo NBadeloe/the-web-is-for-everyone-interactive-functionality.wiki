@@ -258,8 +258,11 @@ bron:[progressive enhancement form](https://www.bram.us/2022/04/22/progressive-e
 
 
 ##  Code
+
 -[index.js](https://github.com/NBadeloe/the-web-is-for-everyone-interactive-functionality/blob/main/index.js)
+
 -[index.ejs](https://github.com/NBadeloe/the-web-is-for-everyone-interactive-functionality/blob/main/views/index.ejs)
+
 -[form.ejs](https://github.com/NBadeloe/the-web-is-for-everyone-interactive-functionality/blob/main/views/form.ejs)
 
 # Intergreren
@@ -272,10 +275,15 @@ Om je project live te zetten op vercel moet je project in een api map zijn, dit 
 Ik heb samen met een docent gekeken en er waren een aantal punten waardoor mijn code lokaal ook niet meer werkt:
 
 -node versie is v16 maar de engine wilt tussen de 14 en 15
+
 -[type module wordt niet meer support in node v16. dit moet uit de package.json gehaald worden](https://weekendprojects.dev/posts/fixing-syntaxerror-unexpected-token-export/)
+
 -import wordt niet gesupport
+
 -[node fetch was v3 maar moet v2 zijn ](https://stackoverflow.com/questions/70820079/error-err-require-esm-require-of-es-module-not-supported)
+
 -[bij node v16 moet je de path ophalen uit een npm package](https://flaviocopes.com/fix-dirname-not-defined-es-module-scope/)
+
 -export  is undefined
 
 Ik heb mijn nmp package daarom verwijderd en opnieuw geinstaleers na dat ik in de package.json de goede versions heb gezet. Voor de export error heb ik er voor gekozen om de functie in de server.post te zetten ipv het te exporteren uit de fetchWrapper.js.
