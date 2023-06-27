@@ -141,7 +141,7 @@ Het posten van de data naar de api zijn er 3 stappen:
 
 Om te beginnen heb ik in de form tag als action de index.js bestand aangeroepen. als de gebruiker klikt op versturen word de submit knop getriggerd waardoor de data in een request gestopt word. om die data op te halen heb in binnen in de server.post een request.body aangeropen en dit in een variable gezet zodat dit als een pakketje meestuurd kan worden naar de postJson functie. In de post json functie word de data mee gegeven in een soort van template samen met de type(in mijn geval een post action.). Als de connectie klopt dan word de data verstuurd en komt het in de api te staan, zo niet dan krijg je een error message in de console.
 
-## progressive enhancement]
+## progressive enhancement
 
 Omdat ik de userstory "[Als buurtbewoner wil ik een stekje kunnen toevoegen met behulp van een formulier #9](https://github.com/fdnd-agency/buurtcampus-oost/issues/9)" heb gekozen moest ik een op de form progressive enhancement toepassen.Ik dat op de volgende manier toegepast.
 1. html
